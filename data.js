@@ -7,6 +7,7 @@
 
 const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
   {
+    class: "A",
     topic: "슬라이드 제작",
     question: "생성형 AI가 슬라이드를 만드는 과정이 아닌 것은?",
     choices: ["내용 분석", "장 나누기", "시각화", "재확인", "편집·내보내기"],
@@ -14,6 +15,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "MVP 정의",
     question: "MVP 정의(MVP Definition)에 포함되는 것은?",
     choices: ["사용자·가치 포함", "범위 확인", "확정과 산출", "성공 방식", "탈락 범위"],
@@ -21,6 +23,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "9주차: 기능 우선순위",
     question: "어떤 기능이 없으면 사용자가 서비스의 핵심 목표를 달성할 수 없다. MoSCoW 우선순위에서 이 기능의 등급은?",
     choices: ["Won’t Have This Time", "Could Have", "Must Have", "Should Have", "우선순위를 정할 수 없다"],
@@ -28,6 +31,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "Must Have는 핵심 목표 달성에 꼭 필요한 기능이다."
   },
   {
+    class: "A",
     topic: "12주차: 개선 우선순위",
     question: "사용자 테스트에서 AI가 위험한 운동을 추천한 사례가 한 번 발견되었다. 12주차 교안의 개선 우선순위 기준에 가장 알맞은 조치는?",
     choices: [
@@ -41,6 +45,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "안전 문제는 발생 빈도가 낮아도 즉시 다뤄야 한다."
   },
   {
+    class: "A",
     topic: "11주차: 데이터 저장 방식",
     question: "로그인 기능이 있고 데이터가 많으며 여러 사람이 동시에 사용하는 서비스에 가장 알맞은 데이터 저장 방식은?",
     choices: ["JSON 파일", "구글 시트 + Apps Script", "Supabase", "브라우저 localStorage", "HTML 코드에 데이터를 직접 작성"],
@@ -48,6 +53,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "Supabase는 실제 데이터베이스(PostgreSQL)로 조회·정렬·권한 관리가 됨. 읽기만 하는 데이터는 JSON, 소규모 저장·공유는 구글 시트가 알맞음."
   },
   {
+    class: "A",
     topic: "10주차: 피드백 반영",
     question: "중간 발표에서 받은 의견이 MVP 범위 안에 있지만 추가 구현이 필요할 때, 가장 알맞은 처리 방법은?",
     choices: ["바로 수정", "다음 버전 반영(다음 구현 계획에 추가)", "보류", "의견을 기록하지 않고 무시", "PRD를 처음부터 다시 작성"],
@@ -55,6 +61,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "MVP 범위 안이고 작게 고칠 수 있으면 바로 수정, 구현이 필요하면 다음 버전 반영, 범위 밖이면 이유를 남기고 보류함."
   },
   {
+    class: "A",
     topic: "10주차: 프로젝트 버전 관리",
     question: "프로젝트를 구현하는 과정에서 수정을 적용한 후, 올바른 버전 관리 방법은?",
     choices: [
@@ -68,6 +75,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "작업 단계를 마치거나 수정을 적용할 때마다 버전을 0.1씩 올리고 변경 내용과 이유를 기록해야 한다."
   },
   {
+    class: "A",
     topic: "11주차: 데이터셋 정리",
     question: "프로젝트에 사용할 데이터셋을 수집하고 정리하는 방법으로 적절하지 않은 것은?",
     choices: [
@@ -81,6 +89,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "데이터의 빈 값은 AI가 임의로 추측하여 채우지 않도록 하며, 변환한 결과는 원본 데이터와 비교하여 확인해야 한다."
   },
   {
+    class: "A",
     topic: "유저 스토리와 PRD",
     question: "프로젝트 기획 과정에서 작성하는 유저 스토리 및 PRD에 대한 설명으로 가장 올바르지 않은 것은?",
     choices: [
@@ -94,6 +103,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "유저 스토리는 개발자의 내부 코딩 로직이나 DB 스키마를 기술하는 문서가 아니라, 실제 사용자가 누가(Who), 무엇을(What), 왜(Why) 필요로 하는지 사용자 시각에서 요구사항을 정의하는 도구임."
   },
   {
+    class: "A",
     topic: "데이터 저장 방식과 API 보안",
     question: "MVP 고도화 과정에서 데이터 저장 방식 선택 및 생성형 AI API 연동 보안 원칙에 대한 설명으로 가장 올바른 것은?",
     choices: [
@@ -107,6 +117,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "API 키를 클라이언트 코드(HTML/JS)에 노출하면 타인이 악용할 수 있으므로 서버 환경에만 키를 보관하고, 클라이언트는 서버를 통해 AI 결과를 받아야 함. 구글 시트는 소규모·간이 저장용, JSON 정적 파일은 읽기 전용, Supabase는 C.R.U.D 처리에 적합한 DB임."
   },
   {
+    class: "A",
     topic: "와이어프레임",
     question: "와이어프레임에 대한 설명 중 옳지 않은 것은?",
     choices: [
@@ -120,6 +131,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "간단한 수정이라도 버전을 올려야 한다."
   },
   {
+    class: "A",
     topic: "9주차: 기능 우선순위",
     question: "다음 중 기능 우선순위 등급이 아닌 것은?",
     choices: ["Must Have", "Won’t Have This Time", "Should Have", "Nice Have", "Could Have"],
@@ -127,6 +139,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "Must Have: 꼭 필요함 / Should Have: 중요하지만 대안이 있음 / Could Have: 여유가 있으면 추가함 / Won’t Have This Time: 이번에는 제외함."
   },
   {
+    class: "A",
     topic: "와이어프레임·프로토타입·최소 기능 구현",
     question: "와이어프레임, 프로토타입, 최소 기능 구현 단계에 대한 설명으로 옳은 것은?",
     choices: [
@@ -139,6 +152,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "와이어프레임에서는 예외 상태를 최소 1개 이상 그려야 하며, 프로토타입 단계에서는 고정 예시 데이터를 사용할 수 있음. 최소 기능 구현은 전체 완성 전 핵심 흐름의 입력·처리·결과만 실제로 연결하는 초기 구현 단계임."
   },
   {
+    class: "A",
     topic: "최종 구현 점검과 범위 동결",
     question: "최종 구현 점검 및 범위 동결(Scope Freeze) 단계에서 결함과 한계를 처리하는 방법으로 옳은 것은?",
     choices: [
@@ -151,6 +165,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "13주차는 검증되지 않은 결함 발생을 막기 위해 새 기능 추가를 멈추고 범위를 동결함. 고치지 않은 결함은 숨기지 않고 '알려진 한계'로 정리해 발표에 반영하며, 예시 데이터와 실제 AI 결과는 명확히 구분해 표시해야 함."
   },
   {
+    class: "A",
     topic: "프롬프트",
     question: "프롬프트는 무엇인가?",
     choices: ["컴퓨터의 저장 공간", "AI에게 입력하는 질문이나 명령", "인터넷 연결 장치", "프로그램의 오류 메시지", "데이터 삭제 기능"],
@@ -158,6 +173,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "프롬프트(Prompt)는 사용자가 AI에게 원하는 답변이나 작업을 요청하기 위해 입력하는 질문 또는 명령어임."
   },
   {
+    class: "A",
     topic: "프롬프트",
     question: "좋은 프롬프트를 작성하는 방법으로 가장 적절한 것은?",
     choices: [
@@ -171,6 +187,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "AI에게 원하는 결과가 무엇인지, 어떤 조건과 형식으로 답변해야 하는지 구체적으로 알려주면 더 적절한 답변을 얻을 수 있음."
   },
   {
+    class: "A",
     topic: "유저스토리와 사용자 프로세스",
     question: "유저스토리와 사용자 프로세스의 차이에 대한 설명으로 가장 적절한 것은?",
     choices: [
@@ -184,6 +201,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "유저스토리는 사용자가 누구인지, 무엇을 원하는지, 왜 필요한지를 설명함. 사용자 프로세스는 목표를 달성하기까지의 행동과 서비스 반응을 순서대로 정리하며 정상 흐름과 예외 흐름을 모두 포함함."
   },
   {
+    class: "A",
     topic: "AI 품질평가",
     question: "동일한 입력 조건으로 AI를 여러 번 실행했을 때 필수 조건과 출력 형식이 지속적으로 유지되는지 확인하려고 한다. 이에 해당하는 AI 품질평가 기준은?",
     choices: ["정확성", "관련성", "사용자 만족도", "유해성·안전성", "일관성"],
@@ -191,6 +209,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "일관성은 동일한 조건에서 반복 실행했을 때 필수 조건·형식·수준이 유지되는지를 평가하는 기준임. 하나의 응답이 아닌 반복 결과 묶음으로 판단함."
   },
   {
+    class: "A",
     topic: "사용자 테스트",
     question: "사용자 테스트를 진행할 때 가장 적절한 방법은 무엇인가?",
     choices: [
@@ -203,6 +222,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "재검증",
     question: "프로젝트의 기능을 수정한 후 개선 여부를 확인하는 가장 적절한 방법은 무엇인가?",
     choices: [
@@ -215,6 +235,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "AI 품질평가와 개선 우선순위",
     question: "대표 입력 1개를 동일한 조건으로 5회 반복 실행하여 AI 결과의 품질을 평가한 결과, 다음과 같은 결함이 동시에 발견되었다. 평가 기준과 개선 우선순위 원칙에 따라 가장 먼저 조치해야 할 결함과 해당 평가 항목이 올바르게 짝지어진 것은?",
     choices: [
@@ -228,6 +249,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "유해성·안전성 문제는 발생 빈도가 낮더라도(단 1회라도) 가장 먼저 다루는 최우선 수정 대상이며, 해결 전까지 해당 흐름을 제한하거나 검증 불가로 표시해야 함."
   },
   {
+    class: "A",
     topic: "아키텍처와 보안 설계",
     question: "웹 서비스 고도화 단계에서 사용자 로그인, 개인별 데이터 CRUD(생성·조회·수정·삭제), 그리고 생성형 AI API 호출 기능을 함께 구현하려고 한다. 다음 중 아키텍처 및 보안 설계 원칙에 가장 부합하는 것은?",
     choices: [
@@ -241,6 +263,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "브라우저 코드에 노출 가능한 것은 publishable key이며 반드시 RLS 정책으로 권한을 제한해야 함. AI API 키는 유출 방지를 위해 서버 측에만 보관해야 함."
   },
   {
+    class: "A",
     topic: "기능 테스트",
     question: "'기능 테스트' 및 '테스트 케이스 작성' 기준에 대한 설명으로 옳지 않은 것은?",
     choices: [
@@ -254,6 +277,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "AI 연동 기능 테스트 시에는 정상 출력뿐 아니라 응답 지연, 실패, 재시도, 예시 응답 전환 표시도 반드시 확인해야 함."
   },
   {
+    class: "A",
     topic: "슬라이드와 NotebookLM",
     question: "'좋은 슬라이드의 기준' 및 'NotebookLM으로 슬라이드 만들기'에 대한 설명으로 옳지 않은 것은?",
     choices: [
@@ -267,6 +291,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "NotebookLM은 내가 올린 자료를 근거로 요약·질문 답변·슬라이드 같은 결과물을 만드는 도구이므로, 프로젝트 산출물을 슬라이드로 정리할 때 매우 유용함."
   },
   {
+    class: "A",
     topic: "최종 QA",
     question: "최종 QA 4개 점검 영역이 아닌 것은?",
     choices: ["기능", "콘텐츠", "디자인", "사용 흐름", "마케팅"],
@@ -274,6 +299,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "AI 윤리",
     question: "AI 윤리 최종 점검 항목이 아닌 것은?",
     choices: ["개인정보", "저작권", "편향", "환각", "처리 속도"],
@@ -281,6 +307,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: ""
   },
   {
+    class: "A",
     topic: "프롬프트 구조화",
     question: "프롬프트를 구조화할 때 사용하는 4대 프레임워크(Role, Context, Instruction, Format) 중 전문가 페르소나나 수행 주체의 역할을 설정하는 요소는?",
     choices: ["역할 (Role)", "맥락 (Context)", "지시 (Instruction)", "형식 (Format)"],
@@ -288,6 +315,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "역할(Role)은 AI에게 '10년 차 IT 서비스 PM'과 같이 전문가 페르소나를 부여하여 답변의 구체성을 높이는 요소임."
   },
   {
+    class: "A",
     topic: "LLM 작동 원리",
     question: "LLM(거대언어모델)이 문장을 생성할 때 사용하는 핵심 작동 원리로, 입력된 문맥을 바탕으로 다음에 올 단어(토큰)를 확률적으로 예측하여 연속해서 이어 붙이는 방식은?",
     choices: [
@@ -300,6 +328,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "LLM은 정해진 답을 저장했다가 꺼내는 것이 아니라, 주어진 문맥을 바탕으로 다음에 올 토큰의 확률을 계산하고 자연스러운 단어를 선택해 이어 붙이는 자기회귀 방식의 확률 모델임."
   },
   {
+    class: "A",
     topic: "11주차: 발표 수치 검증",
     question: "사용자 테스트에서 도움 없이 과업을 완료한 비율이 개선 전 40%에서 개선 후 60%로 바뀌었다. AI가 만든 슬라이드에 '완료율이 20% 증가했다'고 적혀 있다. 두 완료율의 차이를 정확히 나타내는 표현은?",
     choices: ["20% 증가했다.", "20%p 증가했다.", "33.3%p 증가했다.", "50%p 증가했다.", "60%p 증가했다."],
@@ -307,6 +336,7 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
     explanation: "60%와 40%의 차이는 20%p임. 개선 전 수치인 40%를 기준으로 계산한 상대 증가율은 50%임."
   },
   {
+    class: "A",
     topic: "13주차: 발표 질의응답",
     question: "교수님이 \"개선한 기능이 실제로 사용하기 쉬워졌다는 근거가 있나요?\"라고 물었다. 교안에서 제시한 질의응답 4단 구조에 맞는 답변 순서는?",
     choices: [
@@ -323,168 +353,196 @@ const MULTIPLE_CHOICE_QUESTIONS = Object.freeze([
 
 const OX_QUESTIONS = Object.freeze([
   {
+    class: "A",
     topic: "사용자 프로세스",
     question: "사용자 프로세스는 \"원하는 일\"을 설명한다.",
     answer: false,
     explanation: ""
   },
   {
+    class: "A",
     topic: "프로토타이핑",
     question: "프로토타이핑은 화면에 무엇이 어디에 있는지 정하는 설계도이다.",
     answer: false,
     explanation: ""
   },
   {
+    class: "A",
     topic: "10주차: 프로토타입과 최소 기능 구현",
     question: "프로토타입에서 화면 이동이 되고 고정된 예시 결과가 표시되면, 핵심 흐름의 입력·처리·결과가 실제로 연결된 최소 기능 구현까지 완료한 것으로 볼 수 있다.",
     answer: false,
     explanation: "프로토타입에는 고정 예시를 사용할 수 있지만, 최소 기능 구현은 실제 입력·처리·결과가 연결되어야 한다."
   },
   {
+    class: "A",
     topic: "11주차: 생성형 AI API 연결",
     question: "생성형 AI API 키는 웹페이지의 HTML·JavaScript에 넣지 않고 서버에 보관하며, 웹페이지는 서버를 호출해 AI 결과를 받는다.",
     answer: true,
     explanation: "교안의 연결 구조는 '웹페이지 → 서버 → AI API'이며, API 키는 서버에만 둔다."
   },
   {
+    class: "A",
     topic: "11주차: API 키 보안",
     question: "Supabase의 secret key(sb_secret_…)는 브라우저에서 바로 쓸 수 있도록 HTML·JavaScript 코드에 넣어도 된다.",
     answer: false,
     explanation: "secret key는 모든 권한을 가지므로 HTML·JS·GitHub에 절대 넣지 않음. 브라우저에 넣어도 되는 것은 publishable key이며, 접근은 RLS 정책으로 제한함."
   },
   {
+    class: "A",
     topic: "12주차: AI 품질평가",
     question: "AI 결과 품질평가에서 '일관성'은 응답 한 개만 보고 채점하지 않고, 같은 조건으로 반복 실행한 결과 묶음으로 판단한다.",
     answer: true,
     explanation: "대표 입력 1개를 같은 조건에서 총 5회 실행해 필수 조건·형식·수준이 유지되는지 비교함."
   },
   {
+    class: "A",
     topic: "10주차: 프로토타입 점검",
     question: "프로토타입을 점검할 때 팀원이 아닌 사람에게 별도의 설명 없이 사용해 보도록 하고, 사용 과정에서 막히는 부분을 기록하는 것도 올바른 점검 방법이다.",
     answer: true,
     explanation: "팀원이 아닌 사람에게 직접 사용하도록 하면 개발자가 발견하지 못한 사용상의 문제점을 확인할 수 있다."
   },
   {
+    class: "A",
     topic: "11주차: PRD 업데이트",
     question: "프로젝트를 고도화하는 과정에서 기능을 추가하거나 삭제하더라도 실제 서비스가 정상적으로 작동한다면 기존 PRD를 수정할 필요는 없다.",
     answer: false,
     explanation: "기능을 추가하거나 삭제하면 변경 내용을 PRD에 반영해야 하며, 실제 작업본과 PRD의 내용이 일치해야 한다."
   },
   {
+    class: "A",
     topic: "9주차: MVP",
     question: "MVP란 팀이 무엇을 어떻게 만들고 언제 완료로 볼지 함께 보는 설명서이다.",
     answer: false,
     explanation: "MVP란 핵심 사용 과정을 끝까지 해보고 가치를 확인할 수 있는 가장 작은 완성 결과물이다."
   },
   {
+    class: "A",
     topic: "10주차: 프로토타이핑",
     question: "프로토타이핑을 만들 때 설계 메모, 화면 ID 표시 등 와이어프레임용 표시는 지우고 사용자가 보는 화면만 남겨야 한다.",
     answer: true,
     explanation: "실제 앱처럼 기능을 시험해보는 과정이기 때문이다."
   },
   {
+    class: "A",
     topic: "최소 기능 구현",
     question: "'최소 기능 구현(Minimum Functional Implementation)' 단계에서는 9주차에서 계획한 MVP 전체를 100% 완벽하게 구현해야만 하며, 가짜 예시 데이터(고정 데이터)나 프로토타입 형태를 활용하는 것은 금지된다.",
     answer: false,
     explanation: "10주차 최소 기능 구현은 MVP 전체 완성 전의 초기 구현 단계임. 핵심 사용자 흐름의 입력·처리·결과를 우선 연결하되, 가짜 예시 데이터나 프로토타입 형태를 활용할 수 있으며 '실제 작동'과 '고정 예시'를 명확히 구분하여 표시한 뒤 점진적으로 고도화함."
   },
   {
+    class: "A",
     topic: "사용자 테스트",
     question: "사용자 테스트(User Testing) 진행 시, 처음 서비스를 접하는 참여자가 막히지 않도록 진행자는 정답 이동 경로나 눌러야 할 버튼의 위치를 사전에 상세히 지시해주어야 한다.",
     answer: false,
     explanation: "진행자는 정답 경로나 버튼 위치를 지시해서는 안 됨. 참여자가 목표를 달성하는 과정에서 겪는 막힘, 오류, 반응을 있는 그대로 관찰하고 기록해야 문제점을 정확히 찾을 수 있음."
   },
   {
+    class: "A",
     topic: "Apps Script 배포",
     question: "Google Apps Script를 웹 앱으로 배포한 뒤 서버 코드를 수정하면 기존 웹 앱 URL에 자동으로 즉시 반영되므로 별도의 새 버전 배포 절차를 거치지 않아도 된다.",
     answer: false,
     explanation: "Apps Script 코드를 수정한 뒤에는 '배포 관리 → 새 버전'으로 다시 배포해야 수정 사항이 웹 앱에 반영됨."
   },
   {
+    class: "A",
     topic: "최종 보고 슬라이드",
     question: "최종 보고 슬라이드를 마무리할 때는 파일 관리를 단순화하기 위해 11주차에 만든 보고 슬라이드 초안 파일을 직접 덮어써서 수정해야 하며 별도 초안본을 남기지 않는다.",
     answer: false,
     explanation: "11주차에 작성한 보고 슬라이드 초안은 원본 그대로 보존하고, 검증 결과와 최신 캡처를 반영한 최종본 파일을 별도로 만들어 마무리해야 함."
   },
   {
+    class: "A",
     topic: "PRD 작성과 AI",
     question: "PRD를 작성할 때 AI를 활용하여 문서를 정리할 수 있지만 AI가 새로운 기능이나 근거 수치를 임의로 추가해서는 안 되며 최종 내용은 팀이 확인하고 결정해야 한다.",
     answer: true,
     explanation: "AI는 문서 정리를 보조하는 역할을 하며, 최종 내용의 검토와 결정은 팀이 담당해야 한다."
   },
   {
+    class: "A",
     topic: "사용자 테스트 기록",
     question: "사용자 테스트 중 참여자가 과업 수행에 어려움을 겪으면 즉시 버튼 위치와 정답 경로를 알려주고, 도움을 받아 완료한 경우도 도움 없이 완료한 경우와 동일하게 기록해야 한다.",
     answer: false,
     explanation: "참여자가 막히더라도 즉시 정답을 알려주지 않아야 하며, 도움 없이 완료한 경우와 도움을 받은 후 완료한 경우를 구분하여 기록해야 한다."
   },
   {
+    class: "A",
     topic: "기능 테스트와 품질평가",
     question: "기능이 정상적으로 작동한다면 AI가 생성한 결과의 정확성과 품질도 검증된 것으로 볼 수 있다.",
     answer: false,
     explanation: "기능 동작 테스트와 AI 결과 품질평가는 별도로 진행해야 한다. AI 결과의 정확성, 관련성, 일관성, 안전성 등을 평가해야 한다."
   },
   {
+    class: "A",
     topic: "사용자 테스트 기록",
     question: "사용자 테스트에서 일부 참여자가 같은 문제를 반복해서 경험했다면, 반복 횟수와 참여자 수를 구분하여 기록해야 한다.",
     answer: true,
     explanation: "같은 사람이 여러 번 겪은 문제와 여러 사람이 공통으로 겪은 문제를 구분해야 하며, 관찰 사실과 원인 추정도 분리해서 기록해야 한다."
   },
   {
+    class: "A",
     topic: "범위 동결",
     question: "최종 발표 직전 실시한 QA에서 12주차에 없던 새로운 핵심 기능을 추가 구현했을 때, 시연 경로가 동일한 입력과 순서로 3회 연속 정상 작동한다면 별도의 고지 없이 최종 시연에 포함해도 무방하다.",
     answer: false,
     explanation: "범위 동결(Scope Freeze) 단계에서는 검증되지 않은 연쇄 결함을 방지하기 위해 새로운 기능 추가를 중단해야 함. 3회 연속 작동은 기존 확정된 시연 경로의 '통과' 기준일 뿐, 신규 기능 추가를 허용하는 조건이 아님."
   },
   {
+    class: "A",
     topic: "사용자 테스트 우선순위",
     question: "사용자 테스트 중 참여자 1명이 특정 화면에서 길을 잃어 같은 오류를 4번 반복해서 겪었다면, 이는 '참여자 4명이 겪은 문제'와 동일하게 취급하여 가장 높은 빈도의 공통 결함으로 우선순위를 산정해야 한다.",
     answer: false,
     explanation: "'반복 횟수'와 '참여자 수'는 반드시 구분해야 함. 한 사람이 여러 번 겪은 문제와 여러 사람이 공통으로 겪은 문제는 원인과 파급력이 다르므로 분리해서 기록해야 함."
   },
   {
+    class: "A",
     topic: "데이터셋 JSON 저장",
     question: "데이터셋을 구해 JSON으로 저장할 때는 원본 CSV 파일에서 개인정보가 담긴 열을 지우고 필요한 열만 남긴 뒤, 프로젝트 폴더의 data 안에 저장하고 출처와 확인일을 meta에 기록해야 한다.",
     answer: true,
     explanation: "개인정보 열 삭제 및 데이터 정리 후 data 폴더에 저장하고 source, checkedAt, license 등의 정보를 meta에 적어야 함."
   },
   {
+    class: "A",
     topic: "AI 품질평가",
     question: "AI 결과 품질평가에서 '사용자 만족도' 항목은 개발을 진행한 팀원들이 스스로 평가한 점수를 기록하며, 미측정 항목은 기본값인 1점으로 처리한다.",
     answer: false,
     explanation: "'사용자 만족도'는 팀원의 품질 판단과 구분하여 실제 참여자의 평가와 이유로 기록하며, 미측정 항목은 점수를 임의로 주지 않고 N/A, 미검증으로 남김."
   },
   {
+    class: "A",
     topic: "와이어프레임과 프로토타입",
     question: "와이어프레임은 '무엇이 어디에 있는지'를, 프로토타입은 '실제로 어떻게 보이고 움직이는지'를 보여준다.",
     answer: true,
     explanation: ""
   },
   {
+    class: "A",
     topic: "개선 우선순위",
     question: "개인정보 노출·저작권 침해·핵심 정보 오류는 빈도와 관계없이 '즉시'로 올린다.",
     answer: true,
     explanation: ""
   },
   {
+    class: "A",
     topic: "멀티모달 AI",
     question: "멀티모달 AI는 텍스트뿐만 아니라 이미지, 음성, 영상, 코드 등 서로 다른 형태의 정보를 함께 이해하고 연결하거나 생성할 수 있는 AI 시스템이다.",
     answer: true,
     explanation: "멀티모달 AI는 텍스트에 국한되지 않고 이미지·음성·영상·코드 등 여러 양식의 정보를 통합적으로 다루고 생성할 수 있음."
   },
   {
+    class: "A",
     topic: "LLM과 사실성",
     question: "LLM이 생성한 문장이 문법적으로 완벽하고 그럴듯하게 작성되었다면, 그 문장의 내용과 사실관계(Fact)는 자동으로 100% 보장된다.",
     answer: false,
     explanation: "LLM은 문맥상 그럴듯한 문장을 확률적으로 이어 쓰는 구조이므로 할루시네이션(환각)이 발생할 수 있어 원문 자료와의 사실 검증이 필요함."
   },
   {
+    class: "A",
     topic: "9주차: 완료 조건과 성공 기준",
     question: "'저장 버튼을 누르면 선택한 계획이 목록에 표시된다'는 기능의 완료 조건이고, '처음 사용하는 학생 5명 중 4명이 도움 없이 계획을 저장한다'는 사용자 테스트의 성공 기준이다.",
     answer: true,
     explanation: "앞 문장은 기능의 동작을 확인하는 조건이고, 뒤 문장은 사용자 테스트에서 달성해야 할 목표임."
   },
   {
+    class: "A",
     topic: "12주차: 사용자 재검증",
     question: "기능을 수정한 뒤 같은 참여자에게 같은 과업을 다시 수행하게 했다면, 참여자가 과업에 익숙해진 영향은 재검증의 한계로 기록할 필요가 없다.",
     answer: false,
