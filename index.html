@@ -20,7 +20,23 @@
 
       <div class="card">
         <fieldset class="option-group">
-          <legend>출제 범위</legend>
+          <legend>반 선택</legend>
+          <label class="radio-tile">
+            <input type="radio" name="classMode" value="A" checked>
+            <span>A반 <small id="countClassA"></small></span>
+          </label>
+          <label class="radio-tile">
+            <input type="radio" name="classMode" value="C">
+            <span>C반 <small id="countClassC"></small></span>
+          </label>
+          <label class="radio-tile">
+            <input type="radio" name="classMode" value="all">
+            <span>전체 <small id="countClassAll"></small></span>
+          </label>
+        </fieldset>
+
+        <fieldset class="option-group">
+          <legend>문제 유형</legend>
           <label class="radio-tile">
             <input type="radio" name="quizMode" value="all" checked>
             <span>전체 <small id="countAll"></small></span>
@@ -55,6 +71,7 @@
 
       <article class="card question-card">
         <div class="question-meta">
+          <span id="questionClass" class="badge"></span>
           <span id="questionType" class="badge"></span>
           <span id="questionTopic" class="topic"></span>
         </div>
