@@ -18,6 +18,9 @@
     countAll: document.getElementById("countAll"),
     countMultiple: document.getElementById("countMultiple"),
     countOx: document.getElementById("countOx"),
+    countClassA: document.getElementById("countClassA"),
+    countClassC: document.getElementById("countClassC"),
+    countClassAll: document.getElementById("countClassAll"),
     shuffleQuestionOrder: document.getElementById("shuffleQuestionOrder"),
     startButton: document.getElementById("startButton"),
     quitButton: document.getElementById("quitButton"),
@@ -25,6 +28,7 @@
     scoreText: document.getElementById("scoreText"),
     progressFill: document.getElementById("progressFill"),
     questionType: document.getElementById("questionType"),
+    questionClass: document.getElementById("questionClass"),
     questionTopic: document.getElementById("questionTopic"),
     questionText: document.getElementById("questionText"),
     choiceList: document.getElementById("choiceList"),
@@ -97,6 +101,7 @@
     return {
       type: QUESTION_TYPE.MULTIPLE,
       source: source,
+      className: source.class || "A",
       topic: source.topic || "",
       question: source.question,
       choices: shuffledChoices.map((entry) => entry.text),
@@ -110,6 +115,7 @@
     return {
       type: QUESTION_TYPE.OX,
       source: source,
+      className: source.class || "A",
       topic: source.topic || "",
       question: source.question,
       choices: [OX_LABELS.O, OX_LABELS.X],
@@ -126,19 +132,34 @@
   }
 
   // 검증을 통과한 원본 문제 목록을 유형별로 가져옴
-  function getSourceQuestions(mode) {
+  // 선택된 반을 가져옴
+  function getSelectedClass() {
+    const checkedInput = document.querySelector('input[name="classMode"]:checked');
+    const allowedClasses = ["A", "C", "all"];
+    return checkedInput && allowedClasses.includes(checkedInput.value) ? checkedInput.value : "A";
+  }
+
+  // 선택된 반과 문제 유형에 맞는 문제 목록을 가져옴
+  function getSourceQuestions(mode, classMode) {
+    const selectedClass = classMode || getSelectedClass();
     const multipleSources = (typeof MULTIPLE_CHOICE_QUESTIONS !== "undefined" ? MULTIPLE_CHOICE_QUESTIONS : [])
-      .filter(isValidMultipleQuestion);
+      .filter(isValidMultipleQuestion)
+      .filter((item) => selectedClass === "all" || (item.class || "A") === selectedClass);
     const oxSources = (typeof OX_QUESTIONS !== "undefined" ? OX_QUESTIONS : [])
-      .filter(isValidOxQuestion);
+      .filter(isValidOxQuestion)
+      .filter((item) => selectedClass === "all" || (item.class || "A") === selectedClass);
 
     if (mode === QUESTION_TYPE.MULTIPLE) return multipleSources;
     if (mode === QUESTION_TYPE.OX) return oxSources;
     return multipleSources.concat(oxSources);
   }
 
-  // 시작 화면에 유형별 문항 수를 표시함
+  // 시작 화면에 반별·유형별 문항 수를 표시함
   function renderQuestionCounts() {
+    elements.countClassA.textContent = getSourceQuestions("all", "A").length + "문항";
+    elements.countClassC.textContent = getSourceQuestions("all", "C").length + "문항";
+    elements.countClassAll.textContent = getSourceQuestions("all", "all").length + "문항";
+
     elements.countAll.textContent = getSourceQuestions("all").length + "문항";
     elements.countMultiple.textContent = getSourceQuestions(QUESTION_TYPE.MULTIPLE).length + "문항";
     elements.countOx.textContent = getSourceQuestions(QUESTION_TYPE.OX).length + "문항";
@@ -214,6 +235,7 @@
 
     renderProgress();
     elements.questionType.textContent = question.type === QUESTION_TYPE.MULTIPLE ? "객관식" : "OX";
+    elements.questionClass.textContent = question.className + "반";
     elements.questionTopic.textContent = question.topic;
     elements.questionText.textContent = question.question;
 
@@ -364,8 +386,11 @@
   // 이벤트를 연결하고 초기 화면을 준비함
   function initialize() {
     renderQuestionCounts();
+    document.querySelectorAll('input[name="classMode"]').forEach((input) => {
+      input.addEventListener("change", renderQuestionCounts);
+    });
     elements.startButton.addEventListener("click", () => {
-      startQuiz(getSourceQuestions(getSelectedMode()), elements.shuffleQuestionOrder.checked);
+      startQuiz(getSourceQuestions(getSelectedMode(), getSelectedClass()), elements.shuffleQuestionOrder.checked);
     });
     elements.nextButton.addEventListener("click", goToNextQuestion);
     elements.quitButton.addEventListener("click", () => showScreen(elements.startScreen));
