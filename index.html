@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>생성형 AI 시험 대비 퀴즈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- 시작 화면 -->
+    <section id="startScreen" class="screen is-active" aria-labelledby="startTitle">
+      <header class="hero">
+        <p class="hero-label">기말 대비</p>
+        <h1 id="startTitle">생성형 AI 시험 대비 퀴즈</h1>
+        <p class="hero-desc">객관식은 풀 때마다 보기 순서가 바뀜. OX는 그대로 출제됨.</p>
+      </header>
+
+      <div class="card">
+        <fieldset class="option-group">
+          <legend>출제 범위</legend>
+          <label class="radio-tile">
+            <input type="radio" name="quizMode" value="all" checked>
+            <span>전체 <small id="countAll"></small></span>
+          </label>
+          <label class="radio-tile">
+            <input type="radio" name="quizMode" value="multiple">
+            <span>객관식 <small id="countMultiple"></small></span>
+          </label>
+          <label class="radio-tile">
+            <input type="radio" name="quizMode" value="ox">
+            <span>OX <small id="countOx"></small></span>
+          </label>
+        </fieldset>
+
+        <label class="check-row">
+          <input type="checkbox" id="shuffleQuestionOrder" checked>
+          <span>문제 순서도 섞기</span>
+        </label>
+
+        <button type="button" id="startButton" class="btn btn-primary btn-block">시작하기</button>
+      </div>
+    </section>
+
+    <!-- 문제 풀이 화면 -->
+    <section id="quizScreen" class="screen" aria-live="polite">
+      <div class="quiz-top">
+        <button type="button" id="quitButton" class="btn btn-ghost btn-small">처음으로</button>
+        <span id="progressText" class="progress-text"></span>
+        <span id="scoreText" class="score-text"></span>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+
+      <article class="card question-card">
+        <div class="question-meta">
+          <span id="questionType" class="badge"></span>
+          <span id="questionTopic" class="topic"></span>
+        </div>
+        <h2 id="questionText" class="question-text"></h2>
+
+        <div id="choiceList" class="choice-list" role="group" aria-label="보기"></div>
+
+        <div id="feedbackBox" class="feedback" hidden>
+          <p id="feedbackResult" class="feedback-result"></p>
+          <p id="feedbackAnswer" class="feedback-answer"></p>
+          <p id="feedbackExplanation" class="feedback-explanation"></p>
+        </div>
+
+        <button type="button" id="nextButton" class="btn btn-primary btn-block" hidden>다음 문제</button>
+      </article>
+      <p class="hint">키보드: 숫자 1~5 / O·X 키로 선택, Enter로 다음</p>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="resultScreen" class="screen" aria-labelledby="resultTitle">
+      <div class="card result-card">
+        <h2 id="resultTitle">결과</h2>
+        <p id="resultScore" class="result-score"></p>
+        <p id="resultPercent" class="result-percent"></p>
+        <div class="result-actions">
+          <button type="button" id="retryWrongButton" class="btn btn-primary">틀린 문제만 다시 풀기</button>
+          <button type="button" id="restartButton" class="btn btn-ghost">처음으로</button>
+        </div>
+      </div>
+
+      <div id="wrongSection" class="card">
+        <h3>틀린 문제 다시 보기</h3>
+        <ol id="wrongList" class="wrong-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
