@@ -2,7 +2,7 @@
 
 생성형 AI 기말 대비용 객관식·OX 퀴즈 웹앱입니다.
 
-**바로 풀기:** https://salkogi07.github.io/GenerativeAI-sihum/
+**바로 풀기:** https://smj0928-creator.github.io/GenerativeAI-sihum/
 
 ## 기능
 
